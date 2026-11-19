@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>visitka</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js"></script>
+</head>
+<body>
+<div class="MainBox">
+
+    <div class="settings_table">
+        <h1 class="settings_header">Конструктор Визиток</h1>
+
+        <form class="settings_form">
+
+            <!-- Организация -->
+            <div class="settings_field">
+                <label for="org">Наименование организации</label>
+                <input type="text" id="org" name="org">
+            </div>
+
+            <!-- ФИО -->
+            <div class="settings_field">
+                <label for="fio">Фамилия, имя, отчество</label>
+                <div class="settings_row">
+                    <input type="text" id="fio" name="fio">
+
+                    <div class="toggle_group">
+                        <label class="toggle"><input type="radio" name="fio-align" value="left"><span class="align_left"></span></label>
+                        <label class="toggle"><input type="radio" name="fio-align" value="center" checked><span class="align_center"></span></label>
+                        <label class="toggle"><input type="radio" name="fio-align" value="right"><span class="align_right"></span></label>
+                    </div>
+
+                    <div class="toggle_group toggle_size">
+                        <label class="toggle"><input type="radio" name="fio-size" value="24"><span>24px</span></label>
+                        <label class="toggle"><input type="radio" name="fio-size" value="26" checked><span>26px</span></label>
+                        <label class="toggle"><input type="radio" name="fio-size" value="28"><span>28px</span></label>
+                    </div>
+                </div>
+
+                <!-- Цвета задаются здесь, в атрибуте value: кружок красится из него автоматически (scripts.js) -->
+                <div class="color_group">
+                    <label class="color"><input type="radio" name="fio-color" value="#202020" checked><span></span></label>
+                    <label class="color"><input type="radio" name="fio-color" value="#3F88E8"><span></span></label>
+                    <label class="color"><input type="radio" name="fio-color" value="#E83F56"><span></span></label>
+                    <label class="color"><input type="radio" name="fio-color" value="#097A14"><span></span></label>
+                    <label class="color"><input type="radio" name="fio-color" value="#DCA40A"><span></span></label>
+                    <label class="color"><input type="radio" name="fio-color" value="#DC0AD5"><span></span></label>
+                </div>
+            </div>
+
+            <!-- Должность -->
+            <div class="settings_field">
+                <label for="position">Должность</label>
+                <div class="settings_row">
+                    <input type="text" id="position" name="position">
+
+                    <div class="toggle_group">
+                        <label class="toggle"><input type="radio" name="position-align" value="left"><span class="align_left"></span></label>
+                        <label class="toggle"><input type="radio" name="position-align" value="center" checked><span class="align_center"></span></label>
+                        <label class="toggle"><input type="radio" name="position-align" value="right"><span class="align_right"></span></label>
+                    </div>
+
+                    <div class="toggle_group toggle_size">
+                        <label class="toggle"><input type="radio" name="position-size" value="14"><span>14px</span></label>
+                        <label class="toggle"><input type="radio" name="position-size" value="16" checked><span>16px</span></label>
+                        <label class="toggle"><input type="radio" name="position-size" value="18"><span>18px</span></label>
+                    </div>
+                </div>
+
+                <div class="color_group">
+                    <label class="color"><input type="radio" name="position-color" value="#474747" checked><span></span></label>
+                    <label class="color"><input type="radio" name="position-color" value="#202020"><span></span></label>
+                    <label class="color"><input type="radio" name="position-color" value="#636363"><span></span></label>
+                    <label class="color"><input type="radio" name="position-color" value="#9E9E9E"><span></span></label>
+                    <label class="color"><input type="radio" name="position-color" value="#BBBBBB"><span></span></label>
+                    <label class="color"><input type="radio" name="position-color" value="#E3E3E3"><span></span></label>
+                </div>
+            </div>
+
+            <!-- Телефон -->
+            <div class="settings_field">
+                <label for="phone">Телефон</label>
+                <input type="text" id="phone" name="phone">
+                <button type="button" class="add_phone">
+                    <span class="icon_plus"></span>
+                    <span class="add_phone_text">Добавить еще один телефон</span>
+                </button>
+            </div>
+
+            <!-- E-mail -->
+            <div class="settings_field">
+                <label for="email">E-mail</label>
+                <div class="settings_row">
+                    <input type="text" id="email" name="email">
+                    <label class="checkbox">
+                        <input type="checkbox" name="email-show" checked>
+                        <span class="checkbox_mark"></span>
+                        <span class="checkbox_text">Отображать</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Адрес -->
+            <div class="settings_field">
+                <label for="address">Адрес</label>
+                <div class="settings_row">
+                    <input type="text" id="address" name="address">
+                    <label class="checkbox">
+                        <input type="checkbox" name="address-show" checked>
+                        <span class="checkbox_mark"></span>
+                        <span class="checkbox_text">Отображать</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="apply_button">Применить</button>
+        </form>
+    </div>
+
+    <div class="visitka">
+        <div class="visitka_org"></div>
+        <div class="visitka_name"></div>
+        <div class="visitka_jobtitle"></div>
+
+        <div class="visitka_contacts">
+            <p class="visitka_phone"></p>
+            <p class="visitka_email"></p>
+            <p class="visitka_address"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

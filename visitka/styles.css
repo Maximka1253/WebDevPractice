@@ -1,0 +1,398 @@
+/* База */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    color: #707070;
+}
+
+.MainBox {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+
+    background: url('Images/Background.png');
+    background-size: cover;
+}
+
+/* Панель настроек */
+.settings_table {
+    position: absolute;
+    top: 0;
+    left: 250px;
+    width: 570px;
+    height: 100%;
+
+    background: #FFFFFF;
+    box-shadow: 0 0 6px #00000029;
+    padding: 32px 15px;
+}
+
+.settings_header {
+    margin-bottom: 31px;
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 20px;
+    color: #707070;
+}
+
+.settings_field {
+    margin-bottom: 15px;
+}
+
+.color_group {
+    margin-bottom: 18px;
+}
+
+.settings_field > label {
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 14px;
+    color: #707070;
+}
+
+.settings_row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings_row input[type="text"] {
+    margin-right: 18px;
+}
+
+/* Текстовые поля */
+input[type="text"] {
+    width: 255px;
+    height: 24px;
+    padding: 4px 0px 3px 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #202020;
+
+    background: #FFFFFF;
+    border: 1px solid #C4C4C4;
+    border-radius: 2px;
+    outline: none;
+}
+
+.toggle input,
+.color input,
+.checkbox input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Группы переключателей (выравнивание и размер) */
+.toggle_group {
+    display: flex;
+    width: 106px;
+    height: 24px;
+
+    background: #FFFFFF;
+    border: 1px solid #AAAAAABF;
+    border-radius: 2px;
+}
+
+.toggle {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.toggle span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+    font-size: 12px;
+    color: #202020;
+}
+
+.toggle input:checked + span {
+    background-color: #D8D8D8;
+}
+
+/* Кнопки размера шрифта */
+.toggle_size .toggle span {
+    padding: 6px 4px 4px 6px;
+}
+
+
+/* Иконки выравнивания */
+.toggle .align_left,
+.toggle .align_center,
+.toggle .align_right {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 13px;
+}
+
+.toggle .align_left {
+    background-image: url("Images/left.svg");
+}
+
+.toggle .align_center {
+    background-image: url("Images/center.svg");
+}
+
+.toggle .align_right {
+    background-image: url("Images/right.svg");
+}
+
+/* Выбор цвета */
+.color_group {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.color {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.color span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+/* Кольцо внутри выбранного кружка */
+.color span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+
+    background: #FFFFFF;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.color input:checked + span::after {
+    opacity: 1;
+}
+
+/* Чекбокс отображения */
+.checkbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 12px;
+    color: #707070;
+    cursor: pointer;
+}
+
+.checkbox_mark {
+    position: relative;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+
+    background: #FFFFFF;
+    border: 1px solid #707070;
+    border-radius: 3px;
+}
+
+.checkbox_mark::before,
+.checkbox_mark::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 5.5px;
+    height: 2px;
+
+    background: #FFFFFF;
+    border-radius: 2px;
+    transform-origin: 1px 50%;
+    opacity: 0;
+}
+
+.checkbox_mark::before {
+    width: 6px;
+    height: 3px;
+    transform: rotate(225deg);
+}
+
+.checkbox_mark::after {
+    width: 10px;
+    height: 3px;
+    transform: rotate(-45deg);
+}
+
+.checkbox input:checked + .checkbox_mark {
+    background: #707070;
+}
+
+.checkbox input:checked + .checkbox_mark::before,
+.checkbox input:checked + .checkbox_mark::after {
+    opacity: 1;
+}
+
+/* Кнопка добавления телефона */
+.add_phone {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #707070;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.icon_plus {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+
+    border-radius: 3px;
+    background: #707070;
+}
+
+.icon_plus::before,
+.icon_plus::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: #FFFFFF;
+    transform: translate(-50%, -50%);
+}
+
+.icon_plus::before { width: 11px; height: 3px; }
+.icon_plus::after  { width: 3px; height: 11px; }
+
+.checkbox_text,
+.add_phone_text {
+    position: relative;
+    top: 1px;
+}
+
+/* Кнопка применения */
+.apply_button {
+    width: 126px;
+    height: 32px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #FFFFFF;
+
+    background: #3F88E8;
+    border: none;
+    border-radius: 32px;
+    cursor: pointer;
+}
+
+/* Визитка */
+.visitka {
+    position: absolute;
+    top: 78px;
+    left: 885px;
+    width: 445px;
+    height: 268px;
+    padding: 21px 10px 0;
+
+    background: #FFFFFF;
+    border: 1px solid #707070A8;
+    border-radius: 6px;
+
+    color: #202020;
+}
+
+.visitka_org {
+    height: 13px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.visitka_name {
+    margin: 32px 14px 0 14px;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.visitka_jobtitle {
+    margin: 8px 14px 0 14px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Контакты */
+.visitka_contacts {
+    text-align: left;
+    margin-top: 14px;
+    margin-left: 50%;
+
+    font-size: 12px;
+    line-height: 24px;
+}
+
+.phone_extra {
+    display: block;
+    margin-top: 8px;
+}
+
+.phone_row {
+    margin-top: 11px;
+}
+
+.phone_row input[type="text"] {
+    width: 222px;
+    margin-right: 0;
+}
+
+.remove_phone {
+    position: relative;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+
+    background: #707070;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.remove_phone::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 3px;
+
+    background: #FFFFFF;
+    transform: translate(-50%, -50%);
+}
