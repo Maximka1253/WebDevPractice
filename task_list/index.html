@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="layout">
+    <div class="tasks">
+        <header class="tasks_header">
+            <h1 class="tasks_title">Список задач</h1>
+            <button class="add_btn" type="button">
+                <span class="plus" aria-hidden="true"></span>
+                Добавить
+            </button>
+        </header>
+        <ul class="task_list"></ul>
+    </div>
+
+    <div class="card" hidden>
+        <h2 class="card_title">Карточка задачи</h2>
+
+        <form class="card_form">
+            <label class="card_label" for="task-text">Задача</label>
+            <input class="card_input" id="task-text" type="text">
+
+            <div class="priority">
+                <label class="priority_label">
+                    <input class="checkbox" type="checkbox" id="task-priority">
+                    Высокий приоритет
+                    <img class="bolt" src="images/bolt.svg" alt="">
+                </label>
+            </div>
+
+            <div class="card_actions">
+                <button class="btn btn_primary" type="submit">Сохранить</button>
+                <button class="btn btn_secondary" type="button">Отменить</button>
+            </div>
+        </form>
+    </div>
+
+</main>
+
+<script src="scripts.js"></script>
+</body>
+</html>
